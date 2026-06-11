@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<title>Operator Academy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#04070d; --panel:rgba(8,18,34,.92); --panel2:rgba(12,26,46,.92);
+  --cy:#4dd7fa; --cy2:#19b9e8; --cyd:rgba(77,215,250,.45); --cyf:rgba(36,170,224,.12);
+  --tx:#dfe9f5; --tx2:#8fa6bd; --tx3:#5d7186;
+  --ok:#43e6a0; --okd:rgba(67,230,160,.5); --bad:#ff6b6b; --badd:rgba(255,107,107,.5); --warn:#ffc857;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(25,120,180,.10),transparent 60%);pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px;position:relative}
+button{font-family:inherit;cursor:pointer}
+.syshead{display:flex;align-items:center;gap:10px;padding:10px 4px 14px}
+.sysmark{color:var(--cy);font-size:18px;text-shadow:0 0 12px var(--cyd)}
+.systitle{font-size:14px;font-weight:700;letter-spacing:.30em;text-transform:uppercase;color:#bfe9ff}
+.spacer{flex:1}
+.syncdot{width:8px;height:8px;border-radius:50%;background:var(--tx3)}
+.syncdot.on{background:var(--ok);box-shadow:0 0 8px var(--okd)}
+.syncdot.err{background:var(--bad);box-shadow:0 0 8px var(--badd)}
+.synclbl{font-size:10px;letter-spacing:.18em;color:var(--tx3);text-transform:uppercase;margin-right:4px}
+.gear{background:transparent;border:1px solid rgba(77,215,250,.35);color:var(--cy);border-radius:6px;padding:5px 11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.gear:hover{box-shadow:0 0 12px var(--cyf);border-color:var(--cy)}
+.panel{background:var(--panel);border:1px solid var(--cyd);border-radius:10px;box-shadow:0 0 18px rgba(36,170,224,.14), inset 0 0 30px rgba(36,170,224,.05);padding:16px 18px;margin-bottom:14px;position:relative}
+.panel.ok{border-color:var(--okd);box-shadow:0 0 18px rgba(67,230,160,.12), inset 0 0 30px rgba(67,230,160,.04)}
+.ph{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#bfe9ff;margin-bottom:12px}
+.ph .bang{color:var(--cy);border:1px solid var(--cyd);border-radius:3px;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;text-shadow:0 0 8px var(--cyd)}
+.statusgrid{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.rankbox{display:flex;flex-direction:column;align-items:center;min-width:86px}
+.rankletter{font-size:54px;font-weight:800;line-height:1;color:var(--cy);text-shadow:0 0 22px var(--cyd)}
+.ranklabel{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--tx2);margin-top:4px;text-align:center}
+.statcol{flex:1;min-width:220px}
+.xpbar{height:9px;background:rgba(255,255,255,.06);border:1px solid rgba(77,215,250,.25);border-radius:999px;overflow:hidden;margin:8px 0 6px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy2),var(--cy));box-shadow:0 0 10px var(--cyd)}
+.kv{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.kv b{font-size:18px;color:var(--tx)}
+.kv span{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3)}
+.muted{color:var(--tx2);font-size:13px}
+.small{font-size:11.5px;color:var(--tx3)}
+.qrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qname{font-size:16px;font-weight:700;color:#eaf6ff}
+.qmeta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.sbtn{background:rgba(77,215,250,.08);border:1px solid var(--cy);color:var(--cy);border-radius:6px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 8px var(--cyf)}
+.sbtn:hover{box-shadow:0 0 16px var(--cyf);background:rgba(77,215,250,.14)}
+.sbtn.green{border-color:var(--ok);color:var(--ok)}
+.sbtn.ghosty{border-color:rgba(143,166,189,.4);color:var(--tx2)}
+.penalty{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);margin-top:10px;opacity:.85}
+.trait{margin-bottom:10px;cursor:pointer}
+.trait .tl{display:flex;justify-content:space-between;font-size:13px}
+.trait .tn{font-weight:600;letter-spacing:.04em}
+.trait .ts{font-weight:700}
+.tbar{height:6px;background:rgba(255,255,255,.05);border-radius:999px;overflow:hidden;margin-top:5px}
+.tbar i{display:block;height:100%;border-radius:999px}
+.trait .detail{display:none;font-size:12.5px;color:var(--tx2);padding:8px 0 4px;border-bottom:1px dashed rgba(77,215,250,.2)}
+.trait.open .detail{display:block}
+.tip{color:var(--ok);margin-top:5px}
+.gatehead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gateletter{width:28px;height:28px;border:1px solid var(--cyd);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--cy);font-size:14px;text-shadow:0 0 8px var(--cyd)}
+.gatename{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bfe9ff}
+.gateprog{margin-left:auto;font-size:10.5px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px}
+@media(max-width:480px){.qgrid{grid-template-columns:1fr}}
+.qcard{background:var(--panel2);border:1px solid rgba(77,215,250,.22);border-radius:8px;padding:11px 13px;cursor:pointer;transition:.12s;position:relative}
+.qcard:hover{border-color:var(--cy);box-shadow:0 0 12px var(--cyf);transform:translateY(-1px)}
+.qcard.clear{border-color:rgba(67,230,160,.4)}
+.qcard .lv{font-size:9.5px;letter-spacing:.2em;color:var(--cy);text-transform:uppercase}
+.qcard.clear .lv{color:var(--ok)}
+.qcard h3{margin:5px 0 3px;font-size:13.5px;font-weight:600;line-height:1.35;color:#eaf6ff}
+.qcard p{margin:0;font-size:11.5px;color:var(--tx2)}
+.qcard .foot{display:flex;justify-content:space-between;margin-top:9px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.qcard .xp{color:var(--cy)}
+.qcard.clear .xp{color:var(--ok)}
+.overlay{position:fixed;inset:0;background:rgba(2,5,10,.78);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:18px 10px;overflow:auto}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:680px;background:var(--panel);border:1px solid var(--cyd);border-radius:12px;box-shadow:0 0 40px rgba(36,170,224,.22)}
+.mtop{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(77,215,250,.25)}
+.mtag{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);border:1px solid var(--cyd);border-radius:4px;padding:3px 8px}
+.mtitle{font-weight:700;font-size:15px;color:#eaf6ff}
+.x{margin-left:auto;background:transparent;border:none;color:var(--tx2);font-size:24px;line-height:1;padding:0 4px}
+.x:hover{color:var(--cy)}
+.steps{display:flex;gap:5px;padding:12px 16px 0}
+.step{flex:1;text-align:center;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);cursor:pointer}
+.step .sd{height:3px;border-radius:999px;background:rgba(255,255,255,.08);margin-bottom:5px}
+.step.active{color:var(--cy)}
+.step.active .sd{background:var(--cy);box-shadow:0 0 8px var(--cyd)}
+.step.done .sd{background:var(--ok)}
+.mbody{padding:16px 18px 6px;min-height:150px}
+.mbody h4{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cy);margin:0 0 10px}
+.mbody p{margin:0 0 10px;font-size:14.5px}
+pre{background:rgba(0,0,0,.45);border:1px solid rgba(77,215,250,.25);border-radius:8px;padding:12px 13px;overflow:auto;font-family:"Cascadia Mono","SF Mono",Consolas,monospace;font-size:12px;line-height:1.55;color:#cfe9f7;white-space:pre-wrap;word-break:break-word}
+.terms{margin-top:8px;border-top:1px dashed rgba(77,215,250,.25);padding-top:8px}
+.terms summary{cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.terms dl{margin:8px 0 0;font-size:13px}
+.terms dt{font-weight:700;color:var(--cy)}
+.terms dd{margin:1px 0 8px;color:var(--tx2)}
+.copybtn{background:transparent;border:1px solid rgba(77,215,250,.35);color:var(--tx2);border-radius:6px;padding:5px 11px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.copybtn:hover{color:var(--cy);border-color:var(--cy)}
+.callout{background:rgba(77,215,250,.06);border:1px solid rgba(77,215,250,.2);border-radius:8px;padding:10px 13px;font-size:12.5px;color:var(--tx2);margin-top:8px}
+.opt{display:block;border:1px solid rgba(143,166,189,.35);border-radius:8px;padding:11px 13px;margin:8px 0;cursor:pointer;font-size:13.5px;transition:.1s}
+.opt:hover{border-color:var(--cy)}
+.opt.sel{border-color:var(--cy);background:rgba(77,215,250,.08)}
+.opt.correct{border-color:var(--ok);background:rgba(67,230,160,.08)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.07)}
+.opt.dim{opacity:.5}
+.why{font-size:13px;background:rgba(0,0,0,.35);border-left:2px solid var(--cy);border-radius:6px;padding:10px 12px;margin-top:10px}
+.mfoot{display:flex;align-items:center;gap:10px;padding:12px 18px 16px;border-top:1px solid rgba(77,215,250,.2);margin-top:10px}
+.notice{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:70;background:rgba(2,5,10,.6);padding:20px}
+.notice.show{display:flex}
+.nbox{background:var(--panel);border:1px solid var(--cy);border-radius:12px;box-shadow:0 0 50px rgba(36,170,224,.35);padding:26px 30px;text-align:center;max-width:420px;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.nbox .nb{color:var(--cy);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px;text-shadow:0 0 10px var(--cyd)}
+.nbox .nt{font-size:17px;font-weight:700;color:#eaf6ff;margin-bottom:6px}
+.nbox .nx{color:var(--ok);font-weight:700;font-size:14px;letter-spacing:.1em}
+.field{width:100%;background:rgba(0,0,0,.4);border:1px solid rgba(77,215,250,.3);border-radius:6px;color:var(--tx);padding:9px 11px;font-size:13px;font-family:inherit;margin:4px 0 10px}
+.field:focus{outline:none;border-color:var(--cy);box-shadow:0 0 10px var(--cyf)}
+.steplist{font-size:12.5px;color:var(--tx2);margin:6px 0 10px;padding-left:18px}
+.steplist li{margin-bottom:4px}
+.footnote{text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="syshead">
+    <span class="sysmark">&#9672;</span>
+    <span class="systitle">System &middot; Operator Academy</span>
+    <div class="spacer"></div>
+    <span class="synclbl" id="syncLbl">local</span><span class="syncdot" id="syncDot"></span>
+    <button class="gear" id="setupBtn" type="button">Sync</button>
+  </div>
+  <div id="app"><div class="panel"><div class="ph"><span class="bang">!</span>System</div><div class="muted">Loading curriculum&hellip;</div></div></div>
+  <div class="footnote">progress saved on-device &middot; synced via private repo when linked</div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="notice" id="notice"></div>
+
+<script src="curriculum.js"></script>
+<script>
+(function(){
+"use strict";
+var C=null, MISSIONS=[], PROFILE={traits:[]};
+var TRACK_ORDER=["Foundations","Operator Techniques","Mind & Method"];
+var TMETA={"Foundations":{ab:"F",blurb:"Under the hood — the mechanics your work rests on."},
+"Operator Techniques":{ab:"O",blurb:"Driving Claude Code well, grounded in why it works."},
+"Mind & Method":{ab:"M",blurb:"How to think, decide, and build operator habits."}};
+var RANKS=[{min:0,g:"E",name:"Recruit"},{min:.10,g:"D",name:"Operator"},{min:.30,g:"C",name:"Senior operator"},{min:.50,g:"B",name:"Lead operator"},{min:.72,g:"A",name:"Architect-in-training"},{min:.92,g:"S",name:"Architect"}];
+function tcolor(s){return s>=80?"var(--ok)":s>=55?"var(--warn)":"var(--bad)";}
+
+var LSK="operatorAcademy.v2";
+function jparse(s){return JSON.parse(String(s).replace(/^﻿/,""));}
+function loadS(){try{var v=localStorage.getItem(LSK); if(v) return jparse(v);}catch(e){}
+  try{var v1=localStorage.getItem("operatorAcademy.v1"); if(v1){var o=jparse(v1); return {mastered:o.mastered||{},streak:o.streak||0,lastDay:o.lastDay||"",lastClearDay:""};}}catch(e){}
+  return {mastered:{},streak:0,lastDay:"",lastClearDay:""};}
+var S=loadS();
+function saveS(){try{localStorage.setItem(LSK,JSON.stringify(S));}catch(e){}}
+
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function yKey(off){var d=new Date();d.setDate(d.getDate()-off);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function dayNum(s){if(!s)return 0;var p=String(s).split("-");return (+p[0])*10000+(+p[1])*100+(+p[2]);}
+(function roll(){var t=todayStr(); if(S.lastDay===t)return; if(S.lastDay===yKey(1))S.streak=(S.streak||0)+1; else S.streak=1; S.lastDay=t; saveS();})();
+
+var token="",repo="";
+try{token=localStorage.getItem("oa.gh.token")||""; repo=localStorage.getItem("oa.gh.repo")||"";}catch(e){}
+if(!repo) repo="sorabhjain2011-jpg/operator-academy-data";
+
+function b64enc(str){var b=new TextEncoder().encode(str),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+function b64dec(b64){var bin=atob(String(b64).replace(/\n/g,"")),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b);}
+function gh(path,opts){opts=opts||{};return fetch("https://api.github.com/repos/"+repo+"/contents/"+path,{method:opts.method||"GET",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"},body:opts.body?JSON.stringify(opts.body):undefined});}
+function ghGet(path){return gh(path).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("GET "+path+" -> "+r.status);return r.json().then(function(j){return {text:b64dec(j.content),sha:j.sha};});});}
+function ghPut(path,text,sha){var body={message:"sync "+path,content:b64enc(text)};if(sha)body.sha=sha;return gh(path,{method:"PUT",body:body}).then(function(r){if(!r.ok)throw new Error("PUT "+path+" -> "+r.status);return r.json();});}
+
+function setSync(state,lbl){var d=document.getElementById("syncDot"),l=document.getElementById("syncLbl");d.className="syncdot"+(state==="on"?" on":state==="err"?" err":"");l.textContent=lbl;}
+
+function mergeProgress(a,b){
+  var m={};var k;for(k in (a.mastered||{}))m[k]=true;for(k in (b.mastered||{}))m[k]=true;
+  var na=dayNum(a.lastDay),nb=dayNum(b.lastDay),w=na>=nb?a:b,o=na>=nb?b:a;
+  var streak=(na===nb)?Math.max(a.streak||0,b.streak||0):(w.streak||0);
+  var lc=dayNum(a.lastClearDay)>=dayNum(b.lastClearDay)?a.lastClearDay:b.lastClearDay;
+  return {mastered:m,streak:streak,lastDay:w.lastDay||o.lastDay||"",lastClearDay:lc||""};
+}
+var syncBusy=false;
+function syncNow(){
+  if(!token){setSync("","local");return Promise.resolve();}
+  if(syncBusy)return Promise.resolve(); syncBusy=true; setSync("","syncing");
+  return ghGet("progress.json").then(function(r){
+    var remote=r?jparse(r.text):{mastered:{},streak:0,lastDay:"",lastClearDay:""};
+    var merged=mergeProgress(S,remote);
+    var localChanged=JSON.stringify(merged)!==JSON.stringify({mastered:S.mastered,streak:S.streak,lastDay:S.lastDay,lastClearDay:S.lastClearDay||""});
+    S.mastered=merged.mastered;S.streak=merged.streak;S.lastDay=merged.lastDay;S.lastClearDay=merged.lastClearDay;saveS();
+    if(localChanged)renderApp();
+    var remoteStr=JSON.stringify({mastered:remote.mastered||{},streak:remote.streak||0,lastDay:remote.lastDay||"",lastClearDay:remote.lastClearDay||""});
+    if(JSON.stringify(merged)!==remoteStr){return ghPut("progress.json",JSON.stringify(merged,null,1),r?r.sha:undefined);}
+  }).then(function(){setSync("on","linked");}).catch(function(e){setSync("err","offline");}).then(function(){syncBusy=false;});
+}
+var pushT;function queueSync(){clearTimeout(pushT);pushT=setTimeout(syncNow,700);}
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function totalXp(){var n=0;MISSIONS.forEach(function(m){n+=m.xp||0;});return n;}
+function earnedXp(){var n=0;MISSIONS.forEach(function(m){if(S.mastered[m.id])n+=m.xp||0;});return n;}
+function masteredCount(){var n=0;MISSIONS.forEach(function(m){if(S.mastered[m.id])n++;});return n;}
+function rankFor(p){var r=RANKS[0];RANKS.forEach(function(x){if(p>=x.min)r=x;});return r;}
+function byTrack(t){return MISSIONS.filter(function(m){return m.track===t;}).sort(function(a,b){return (a.level||0)-(b.level||0);});}
+function find(id){for(var i=0;i<MISSIONS.length;i++)if(MISSIONS[i].id===id)return MISSIONS[i];return null;}
+function nextMission(){for(var ti=0;ti<TRACK_ORDER.length;ti++){var ms=byTrack(TRACK_ORDER[ti]);for(var i=0;i<ms.length;i++)if(!S.mastered[ms[i].id])return ms[i];}return null;}
+
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(fb);}else fb();
+ function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}}
+
+function renderApp(){
+  var total=totalXp(),earned=earnedXp(),pct=total?earned/total:0,rank=rankFor(pct);
+  var nm=nextMission(),clearedToday=S.lastClearDay===todayStr();
+  var h="";
+  h+='<div class="panel"><div class="ph"><span class="bang">!</span>Status window</div>';
+  h+='<div class="statusgrid"><div class="rankbox"><div class="rankletter">'+rank.g+'</div><div class="ranklabel">'+esc(rank.name)+'</div></div>';
+  h+='<div class="statcol"><div class="small" style="letter-spacing:.18em;text-transform:uppercase">XP '+earned+' / '+total+'</div>';
+  h+='<div class="xpbar"><i style="width:'+Math.round(pct*100)+'%"></i></div>';
+  h+='<div class="kv"><div><b>'+(S.streak||1)+'</b><span>day streak</span></div><div><b>'+masteredCount()+' / '+MISSIONS.length+'</b><span>skills acquired</span></div><div><b>'+Math.round(pct*100)+'%</b><span>to S-rank</span></div></div>';
+  h+='</div></div></div>';
+
+  h+='<div class="panel'+(clearedToday?' ok':'')+'"><div class="ph"><span class="bang">!</span>Daily quest'+(clearedToday?' — cleared':' — training has arrived')+'</div>';
+  if(nm){
+    h+='<div class="qrow"><div style="flex:1;min-width:200px"><div class="qname">'+esc(nm.title)+'</div><div class="qmeta">'+esc(nm.track)+' &middot; LV '+(nm.level||1)+' &middot; +'+(nm.xp||0)+' XP</div></div>';
+    h+='<button class="sbtn'+(clearedToday?' green':'')+'" data-open="'+nm.id+'">'+(clearedToday?'Next quest':'Accept quest')+'</button></div>';
+    if(!clearedToday)h+='<div class="penalty">&#9888; penalty for absence: streak resets</div>';
+  } else {
+    h+='<div class="qname" style="color:var(--ok)">All skills acquired. S-rank Architect.</div>';
+  }
+  h+='</div>';
+
+  h+='<div class="panel"><div class="ph"><span class="bang">!</span>Stats — operator profile</div>';
+  h+='<div class="muted" style="margin-bottom:12px;font-size:12.5px">'+esc(PROFILE.summary||"")+'</div>';
+  (PROFILE.traits||[]).forEach(function(t,i){
+    h+='<div class="trait" data-trait="'+i+'"><div class="tl"><span class="tn">'+esc(t.name)+'</span><span class="ts" style="color:'+tcolor(t.score)+'">'+t.score+'</span></div>';
+    h+='<div class="tbar"><i style="width:'+t.score+'%;background:'+tcolor(t.score)+'"></i></div>';
+    h+='<div class="detail">'+esc(t.reads)+'<div style="margin-top:5px"><b>Evidence:</b> '+esc(t.evidence)+'</div><div class="tip"><b>Grow it:</b> '+esc(t.growthTip)+'</div></div></div>';
+  });
+  h+='</div>';
+
+  TRACK_ORDER.forEach(function(tr){
+    var ms=byTrack(tr); if(!ms.length)return;
+    var md=ms.filter(function(m){return S.mastered[m.id];}).length, meta=TMETA[tr]||{ab:"?",blurb:""};
+    h+='<div class="panel"><div class="gatehead"><div class="gateletter">'+meta.ab+'</div><div><div class="gatename">'+esc(tr)+'</div><div class="small">'+esc(meta.blurb)+'</div></div><div class="gateprog">'+md+' / '+ms.length+'</div></div>';
+    h+='<div class="qgrid">';
+    ms.forEach(function(m){
+      var done=S.mastered[m.id];
+      h+='<div class="qcard'+(done?' clear':'')+'" data-open="'+m.id+'"><div class="lv">'+(done?'&#10003; cleared':'LV '+(m.level||1))+'</div>';
+      h+='<h3>'+esc(m.title)+'</h3><p>'+esc(m.tldr||"")+'</p>';
+      h+='<div class="foot"><span class="xp">'+(done?'acquired':'+'+(m.xp||0)+' XP')+'</span><span>'+(done?'review':'enter')+'</span></div></div>';
+    });
+    h+='</div></div>';
+  });
+  var app=document.getElementById("app");app.innerHTML=h;
+  app.querySelectorAll("[data-open]").forEach(function(el){el.addEventListener("click",function(){openMission(el.getAttribute("data-open"));});});
+  app.querySelectorAll("[data-trait]").forEach(function(el){el.addEventListener("click",function(){el.classList.toggle("open");});});
+}
+
+var cur=null,stage=0,picked=-1,answered=false;
+var STAGES=[{label:"Concept"},{label:"Under the hood"},{label:"Example"},{label:"Field test"},{label:"Mastery check"}];
+function openMission(id){cur=find(id);if(!cur)return;stage=0;answered=false;document.getElementById("overlay").classList.add("show");renderStage();}
+function closeMission(){document.getElementById("overlay").classList.remove("show");document.getElementById("modal").innerHTML="";renderApp();}
+function termsBlock(m){if(!m.glossary||!m.glossary.length)return"";var h='<details class="terms"><summary>Key terms ('+m.glossary.length+')</summary><dl>';m.glossary.forEach(function(g){h+='<dt>'+esc(g.term)+'</dt><dd>'+esc(g.def)+'</dd>';});return h+'</dl></details>';}
+function renderStage(){
+  var m=cur,passed=S.mastered[m.id],h="";
+  h+='<div class="mtop"><span class="mtag">'+esc(m.track)+'</span><span class="mtitle">'+esc(m.title)+'</span><button class="x" id="xBtn" type="button">&times;</button></div>';
+  h+='<div class="steps">';STAGES.forEach(function(s,i){h+='<div class="step'+(i===stage?' active':'')+(i<stage?' done':'')+'" data-step="'+i+'"><div class="sd"></div>'+s.label+'</div>';});h+='</div>';
+  h+='<div class="mbody">';
+  if(stage===0)h+='<h4>System message — the concept</h4><p>'+esc(m.concept)+'</p>'+termsBlock(m);
+  else if(stage===1)h+='<h4>Under the hood — the real mechanism</h4><p>'+esc(m.mechanics)+'</p>'+termsBlock(m);
+  else if(stage===2)h+='<h4>Worked example — your own toolchain</h4><pre>'+esc(m.example)+'</pre><button class="copybtn" id="copyEx" type="button">Copy example</button>';
+  else if(stage===3)h+='<h4>Field test — run it for real</h4><p>'+esc(m.fieldTest)+'</p><button class="copybtn" id="copyFt" type="button">Copy prompt for Claude</button><div class="callout">Run it with Claude (or by hand), then return and pass the check to bank the XP.</div>';
+  else h+=renderCheck(m);
+  h+='</div><div class="mfoot">';
+  h+=stage>0?'<button class="sbtn ghosty" id="prevBtn" type="button" style="padding:7px 13px;font-size:10.5px">Back</button>':'<span></span>';
+  h+='<div class="spacer" style="flex:1"></div>';
+  if(stage<4)h+='<button class="sbtn" id="nextBtn" type="button" style="padding:7px 15px;font-size:10.5px">'+(stage===3?'Mastery check':'Next')+'</button>';
+  else if(passed)h+='<button class="sbtn green" id="doneBtn" type="button" style="padding:7px 15px;font-size:10.5px">Close</button>';
+  h+='</div>';
+  var modal=document.getElementById("modal");modal.innerHTML=h;
+  modal.querySelector("#xBtn").addEventListener("click",closeMission);
+  var pb=modal.querySelector("#prevBtn");if(pb)pb.addEventListener("click",function(){stage=Math.max(0,stage-1);answered=false;renderStage();});
+  var nb=modal.querySelector("#nextBtn");if(nb)nb.addEventListener("click",function(){stage=Math.min(4,stage+1);renderStage();});
+  var db=modal.querySelector("#doneBtn");if(db)db.addEventListener("click",closeMission);
+  modal.querySelectorAll("[data-step]").forEach(function(el){el.addEventListener("click",function(){stage=parseInt(el.getAttribute("data-step"),10);answered=false;renderStage();});});
+  var ce=modal.querySelector("#copyEx");if(ce)ce.addEventListener("click",function(){copyText(m.example);});
+  var cf=modal.querySelector("#copyFt");if(cf)cf.addEventListener("click",function(){copyText(m.fieldTest);});
+  wireCheck(m);
+}
+function renderCheck(m){var c=m.check||{},h='<h4>Mastery check — pass to acquire the skill</h4><p style="font-weight:600">'+esc(c.q)+'</p><div>';
+ (c.options||[]).forEach(function(o,i){h+='<label class="opt" data-i="'+i+'">'+esc(o)+'</label>';});h+='</div><div id="ansWrap"></div>';
+ if(!S.mastered[m.id])h+='<button class="sbtn" id="submitBtn" type="button" style="margin-top:6px;padding:8px 16px;font-size:11px">Submit</button>';return h;}
+function wireCheck(m){
+  if(stage!==4)return;picked=-1;answered=false;
+  var modal=document.getElementById("modal"),opts=modal.querySelectorAll(".opt");
+  if(S.mastered[m.id]){reveal(m,m.check.answerIndex,true);return;}
+  opts.forEach(function(el){el.addEventListener("click",function(){if(answered)return;picked=parseInt(el.getAttribute("data-i"),10);opts.forEach(function(o){o.classList.remove("sel");});el.classList.add("sel");});});
+  var sb=modal.querySelector("#submitBtn");
+  if(sb)sb.addEventListener("click",function(){
+    if(picked<0)return;answered=true;
+    var correct=picked===m.check.answerIndex;reveal(m,picked,correct);
+    if(correct){
+      var before=rankFor(totalXp()?earnedXp()/totalXp():0);
+      S.mastered[m.id]=true;S.lastClearDay=todayStr();saveS();queueSync();
+      var after=rankFor(totalXp()?earnedXp()/totalXp():0);
+      notify("Notification","You have acquired the skill:<br>"+esc(m.title),"+"+(m.xp||0)+" XP");
+      if(after.g!==before.g)setTimeout(function(){notify("Rank up","You have reached rank "+after.g,esc(after.name));},2400);
+    }
+  });
+}
+function reveal(m,pk,correct){
+  var modal=document.getElementById("modal"),opts=modal.querySelectorAll(".opt"),ai=m.check.answerIndex;
+  opts.forEach(function(el){var i=parseInt(el.getAttribute("data-i"),10);
+    if(i===ai)el.classList.add("correct");else if(i===pk&&!correct)el.classList.add("wrong");else el.classList.add("dim");});
+  var w=modal.querySelector("#ansWrap");
+  w.innerHTML='<div class="why"><b>'+(correct?"Cleared.":"Failed.")+'</b> '+esc(m.check.why)+'</div>'+(correct?"":'<button class="sbtn ghosty" id="retryBtn" type="button" style="margin-top:8px;padding:7px 13px;font-size:10.5px">Retry</button>');
+  var sb=modal.querySelector("#submitBtn");if(sb)sb.style.display="none";
+  var rb=modal.querySelector("#retryBtn");if(rb)rb.addEventListener("click",function(){answered=false;renderStage();});
+  if(correct)renderStage();
+}
+var noticeT;
+function notify(badge,title,sub){
+  var n=document.getElementById("notice");
+  n.innerHTML='<div class="nbox"><div class="nb">! '+esc(badge)+'</div><div class="nt">'+title+'</div><div class="nx">'+sub+'</div></div>';
+  n.classList.add("show");clearTimeout(noticeT);
+  noticeT=setTimeout(function(){n.classList.remove("show");},2200);
+  n.onclick=function(){n.classList.remove("show");};
+}
+
+function openSetup(){
+  var modal=document.getElementById("modal"),h="";
+  h+='<div class="mtop"><span class="mtag">System</span><span class="mtitle">Cross-device sync</span><button class="x" id="xBtn" type="button">&times;</button></div>';
+  h+='<div class="mbody">';
+  h+='<p class="muted" style="font-size:13px">Link a <b>private GitHub repo</b> as your save file. Your curriculum and progress sync through it, so phone and PC share one save. The token stays on this device only.</p>';
+  h+='<h4 style="margin-top:14px">Repository (owner/name)</h4><input class="field" id="repoIn" value="'+esc(repo)+'">';
+  h+='<h4>Fine-grained access token</h4><input class="field" id="tokIn" type="password" placeholder="github_pat_..." value="'+esc(token)+'">';
+  h+='<details class="terms"><summary>How to create the token (once, ~2 min)</summary><ol class="steplist">';
+  h+='<li>On your phone or PC, open <b>github.com &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens &rarr; Generate new token</b>.</li>';
+  h+='<li>Name: <b>operator-academy</b>. Expiration: 1 year.</li>';
+  h+='<li>Repository access: <b>Only select repositories</b> &rarr; pick <b>operator-academy-data</b>.</li>';
+  h+='<li>Permissions &rarr; Repository &rarr; <b>Contents: Read and write</b>. Nothing else.</li>';
+  h+='<li>Generate, copy the <b>github_pat_&hellip;</b> value, paste it above on each device.</li></ol></details>';
+  h+='<div id="setupMsg" class="callout" style="display:none"></div>';
+  h+='</div><div class="mfoot">';
+  h+='<button class="sbtn ghosty" id="resetBtn" type="button" style="padding:7px 12px;font-size:10px">Reset progress</button>';
+  h+='<button class="sbtn ghosty" id="unlinkBtn" type="button" style="padding:7px 12px;font-size:10px">Unlink</button>';
+  h+='<div class="spacer" style="flex:1"></div>';
+  h+='<button class="sbtn" id="linkBtn" type="button" style="padding:8px 16px;font-size:11px">Link &amp; sync</button>';
+  h+='</div>';
+  modal.innerHTML=h;document.getElementById("overlay").classList.add("show");
+  modal.querySelector("#xBtn").addEventListener("click",closeMission);
+  function msg(t,good){var el=modal.querySelector("#setupMsg");el.style.display="block";el.style.borderColor=good?"rgba(67,230,160,.4)":"rgba(255,107,107,.4)";el.textContent=t;}
+  modal.querySelector("#linkBtn").addEventListener("click",function(){
+    repo=modal.querySelector("#repoIn").value.trim();token=modal.querySelector("#tokIn").value.trim();
+    try{localStorage.setItem("oa.gh.repo",repo);localStorage.setItem("oa.gh.token",token);}catch(e){}
+    msg("Testing connection…",true);
+    ghGet("progress.json").then(function(){return loadCurriculum(true);}).then(function(){return syncNow();}).then(function(){msg("Linked. Curriculum + progress synced.",true);renderApp();}).catch(function(e){msg("Could not connect: "+e.message+" — check the repo name and the token's access.",false);setSync("err","error");});
+  });
+  modal.querySelector("#unlinkBtn").addEventListener("click",function(){token="";try{localStorage.removeItem("oa.gh.token");}catch(e){}setSync("","local");msg("Unlinked. Progress stays on this device.",true);});
+  modal.querySelector("#resetBtn").addEventListener("click",function(){if(confirm("Reset all local progress? (A linked save on GitHub will re-merge unless you reset while unlinked.)")){S={mastered:{},streak:0,lastDay:"",lastClearDay:""};saveS();renderApp();msg("Local progress reset.",true);}});
+}
+
+function loadCurriculum(force){
+  function adopt(o){C=o;MISSIONS=C.missions||[];PROFILE=C.profile||{traits:[]};}
+  if(token){
+    return ghGet("curriculum.json").then(function(r){
+      if(r){try{localStorage.setItem("oa.curr",r.text);}catch(e){}adopt(jparse(r.text));}
+      else fallback();
+    }).catch(fallback);
+  }
+  fallback();return Promise.resolve();
+  function fallback(){
+    if(C&&!force)return;
+    try{var c=localStorage.getItem("oa.curr");if(c){adopt(jparse(c));return;}}catch(e){}
+    if(window.CURRICULUM)adopt(window.CURRICULUM);
+  }
+}
+
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target.id==="overlay")closeMission();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMission();});
+document.getElementById("setupBtn").addEventListener("click",openSetup);
+
+loadCurriculum().then(function(){
+  if(!MISSIONS.length){
+    document.getElementById("app").innerHTML='<div class="panel"><div class="ph"><span class="bang">!</span>System</div><div class="muted">No curriculum loaded yet. Tap <b>Sync</b> (top right) and link your private data repo to begin.</div></div>';
+    return;
+  }
+  renderApp();
+  if(token)syncNow();else setSync("","local");
+});
+
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
